@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1080" role="img" aria-labelledby="title desc">
+  <title id="title">先看程序走哪条路</title>
+  <desc id="desc">四个节点表示一段条件程序的不同位置，每个节点分成计算部分和控制部分。节点 A 判断 x 是否大于 y，为真走到 B，为假走到 C。B 计算 d 等于 x 减 y，C 计算 d 等于 y 减 x。两条路径都接着走到 D，计算 result 等于 d 加一，然后继续后面的程序。</desc>
+  <style>
+    text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", "PingFang SC", sans-serif; fill: #16243b; font-size: 24px; }
+    .title { font-size: 38px; font-weight: 700; }
+    .subtitle { font-size: 23px; }
+    .node-name { font-size: 26px; font-weight: 700; }
+    .section-name { font-size: 18px; font-weight: 700; fill: #42516a; }
+    .expression { font-family: Consolas, "Microsoft YaHei", monospace; font-size: 28px; }
+    .code { font-family: Consolas, "Microsoft YaHei", monospace; font-size: 20px; }
+    .small { font-size: 18px; fill: #42516a; }
+    .edge-label { font-size: 23px; font-weight: 700; fill: #42516a; }
+  </style>
+  <defs>
+    <marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#62728a"/></marker>
+    <clipPath id="clip-a"><rect x="500" y="180" width="440" height="180" rx="14"/></clipPath>
+    <clipPath id="clip-b"><rect x="130" y="450" width="440" height="180" rx="14"/></clipPath>
+    <clipPath id="clip-c"><rect x="870" y="450" width="440" height="180" rx="14"/></clipPath>
+    <clipPath id="clip-d"><rect x="500" y="720" width="440" height="180" rx="14"/></clipPath>
+  </defs>
+  <rect width="1440" height="1080" fill="#ffffff"/>
+  <text x="40" y="64" class="title">先看程序走哪条路</text>
+  <text x="40" y="106" class="subtitle">一个节点包含一段计算和一个选择后续位置的控制操作</text>
+
+  <!-- The pseudocode uses familiar statements; it is not an additional node. -->
+  <text x="60" y="184" class="section-name">对应的伪代码</text>
+  <text x="60" y="222" class="code">if x &gt; y:</text>
+  <text x="84" y="253" class="code">d = x - y</text>
+  <text x="60" y="284" class="code">else:</text>
+  <text x="84" y="315" class="code">d = y - x</text>
+  <text x="60" y="346" class="code">result = d + 1</text>
+
+  <!-- Paths stay outside all node text and join only at their destination. -->
+  <g fill="none" stroke="#62728a" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M610 360 V405 H350 V444"/>
+    <path d="M830 360 V405 H1090 V444"/>
+    <path d="M350 630 V675 H610 V714"/>
+    <path d="M1090 630 V675 H830 V714"/>
+    <path d="M720 900 V968"/>
+  </g>
+  <text x="470" y="394" class="edge-label" text-anchor="middle">真</text>
+  <text x="970" y="394" class="edge-label" text-anchor="middle">假</text>
+  <text x="475" y="664" class="edge-label" text-anchor="middle">继续</text>
+  <text x="965" y="664" class="edge-label" text-anchor="middle">继续</text>
+  <text x="745" y="944" class="edge-label">继续</text>
+
+  <!-- Node A: the upper half computes a condition; the lower half chooses a path. -->
+  <g id="node-a">
+    <text x="500" y="164" class="node-name">节点 A</text>
+    <g clip-path="url(#clip-a)">
+      <rect x="500" y="180" width="440" height="90" fill="#e8f0ff"/>
+      <rect x="500" y="270" width="440" height="90" fill="#fff1d2"/>
+    </g>
+    <rect x="500" y="180" width="440" height="180" rx="14" fill="none" stroke="#9fadc1" stroke-width="1.5"/>
+    <path d="M500 270 H940" stroke="#c1cad8" stroke-width="1.5"/>
+    <text x="524" y="211" class="section-name">计算部分</text>
+    <text x="524" y="250" class="expression">判断 x &gt; y</text>
+    <text x="524" y="302" class="section-name">控制部分</text>
+    <text x="524" y="341">真：到 B；假：到 C</text>
+  </g>
+
+  <!-- Nodes B and C calculate different values, then choose the same next position. -->
+  <g id="node-b">
+    <text x="130" y="434" class="node-name">节点 B</text>
+    <g clip-path="url(#clip-b)">
+      <rect x="130" y="450" width="440" height="90" fill="#e8f0ff"/>
+      <rect x="130" y="540" width="440" height="90" fill="#e4f4ef"/>
+    </g>
+    <rect x="130" y="450" width="440" height="180" rx="14" fill="none" stroke="#9fadc1" stroke-width="1.5"/>
+    <path d="M130 540 H570" stroke="#c1cad8" stroke-width="1.5"/>
+    <text x="154" y="481" class="section-name">计算部分</text>
+    <text x="154" y="520" class="expression">d = x - y</text>
+    <text x="154" y="572" class="section-name">控制部分</text>
+    <text x="154" y="611">接着去 D</text>
+  </g>
+  <g id="node-c">
+    <text x="870" y="434" class="node-name">节点 C</text>
+    <g clip-path="url(#clip-c)">
+      <rect x="870" y="450" width="440" height="90" fill="#e8f0ff"/>
+      <rect x="870" y="540" width="440" height="90" fill="#e4f4ef"/>
+    </g>
+    <rect x="870" y="450" width="440" height="180" rx="14" fill="none" stroke="#9fadc1" stroke-width="1.5"/>
+    <path d="M870 540 H1310" stroke="#c1cad8" stroke-width="1.5"/>
+    <text x="894" y="481" class="section-name">计算部分</text>
+    <text x="894" y="520" class="expression">d = y - x</text>
+    <text x="894" y="572" class="section-name">控制部分</text>
+    <text x="894" y="611">接着去 D</text>
+  </g>
+
+  <!-- Node D continues the program; this is not a function return. -->
+  <g id="node-d">
+    <text x="500" y="704" class="node-name">节点 D</text>
+    <g clip-path="url(#clip-d)">
+      <rect x="500" y="720" width="440" height="90" fill="#e8f0ff"/>
+      <rect x="500" y="810" width="440" height="90" fill="#e4f4ef"/>
+    </g>
+    <rect x="500" y="720" width="440" height="180" rx="14" fill="none" stroke="#9fadc1" stroke-width="1.5"/>
+    <path d="M500 810 H940" stroke="#c1cad8" stroke-width="1.5"/>
+    <text x="524" y="751" class="section-name">计算部分</text>
+    <text x="524" y="790" class="expression">result = d + 1</text>
+    <text x="524" y="842" class="section-name">控制部分</text>
+    <text x="524" y="881">继续后面的程序</text>
+  </g>
+  <text x="720" y="1004" text-anchor="middle">后面的程序</text>
+  <text x="40" y="1054" class="small">箭头是程序可能采用的路径；变量仅为讲解用的伪代码，尚未指定机器编码。</text>
+</svg>

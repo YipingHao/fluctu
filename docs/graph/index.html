@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Fluctu 教材图解</title>
+<style>
+:root { color-scheme: light dark; --bg:#f3f5f9; --card:#ffffff; --fg:#16243b; --muted:#485970; --line:#cbd4e1; --link:#244ca5; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--fg); font:18px/1.7 "Microsoft YaHei","Noto Sans CJK SC","PingFang SC",sans-serif; }
+main { width:min(1504px,100%); margin:auto; padding:36px 24px 64px; }
+h1 { margin:0 0 10px; font-size:clamp(28px,4vw,42px); line-height:1.35; }
+h2 { margin:0 0 10px; font-size:26px; line-height:1.45; }
+p { margin:0 0 16px; }
+a { color:var(--link); text-underline-offset:4px; }
+a:focus-visible { outline:3px solid var(--link); outline-offset:5px; border-radius:3px; }
+nav { display:flex; flex-wrap:wrap; gap:10px 24px; margin:18px 0 28px; }
+.cards { display:grid; gap:28px; }
+section { background:var(--card); border:1px solid var(--line); border-radius:16px; overflow:hidden; scroll-margin-top:24px; }
+.copy { padding:24px 26px 0; }
+.copy p { color:var(--muted); }
+figure { margin:0; }
+img { display:block; width:100%; height:auto; background:white; }
+figcaption { padding:14px 26px 22px; color:var(--muted); font-size:16px; border-top:1px solid var(--line); }
+.note { color:var(--muted); font-size:16px; margin-top:28px; }
+@media (prefers-color-scheme:dark) { :root { --bg:#101826; --card:#192537; --fg:#e9eff8; --muted:#bdcadd; --line:#46546b; --link:#a6c5ff; } }
+@media (max-width:600px) { main { padding:24px 12px 40px; } .copy { padding:20px 18px 0; } figcaption { padding:12px 18px 18px; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>Fluctu 教材图解</h1>
+<p>先从一个条件程序认识控制流图与块，再读寄存器、页与包布局，以及提交和恢复。图中的数值示例与编码候选均有明确标注。</p>
+<nav aria-label="教材与图解导航">
+<a href="../README.md">教材目录</a>
+<a href="../01-machine-model.md">机器模型入门</a>
+<a href="../../spec/00-preface.md">规范目录</a>
+<a href="#control-flow">从程序到控制流图</a>
+<a href="#registers">寄存器</a>
+<a href="#pages">页布局</a>
+<a href="#packets">包格式</a>
+<a href="#commit">双 PC 与提交</a>
+</nav>
+</header>
+<div class="cards">
+<section id="control-flow" aria-labelledby="control-flow-title">
+<div class="copy"><h2 id="control-flow-title">从一个条件程序认识控制流图</h2><p>每个节点包含一段计算和一个决定后续位置的控制操作，二者组成一个块。箭头表示程序可能采用的路径。</p></div>
+<figure><img src="control-flow-overview.svg" width="1440" height="1080" alt="条件程序的四个块：A判断x是否大于y，真时去B计算x-y，假时去C计算y-x，两条路径汇入D计算d+1，再继续后面的程序。"><figcaption>伪代码示例不指定机器编码、寄存器或存储布局。<a href="control-flow-overview.svg">单独打开 SVG</a></figcaption></figure>
+</section>
+<section id="registers" aria-labelledby="registers-title">
+<div class="copy"><h2 id="registers-title">寄存器：64 G ＋ 64 L</h2><p>G0 常零；局部结果按静态产值编号。D 选择全局发布，控制条件 cs=63 直接注入零。</p></div>
+<figure><img src="../../spec/graph/registers.svg" width="1440" height="1080" alt="全局和局部寄存器规则：G0 常零，L0 与 L63 并非常零；D=0 仅写局部，非零 D 同时发布全局；当前最多产生到 L62。"><figcaption>架构编号与数据依赖示意，不指定物理寄存器堆实现。<a href="../../spec/graph/registers.svg">单独打开 SVG</a></figcaption></figure>
+</section>
+<section id="pages" aria-labelledby="pages-title">
+<div class="copy"><h2 id="pages-title">页布局：4 KiB 与跨包计算序列</h2><p>这是独立的存储布局示例：每页 64 包，控制包最多 32 个。本图只使用 2 个控制包，A、B、C 等节点的计算从包 32 开始。</p></div>
+<figure><img src="../../spec/graph/page-layout.svg" width="1440" height="1230" loading="lazy" alt="4 KiB 页布局示例：start=512，count 为 3、16、4、0、2、1、0、0。A 起于槽512，B 起于515并跨包，C起于531；空节点不占计算槽。"><figcaption>左侧页区间压缩显示；底部两个计算包按 16 个槽准确排列。<a href="../../spec/graph/page-layout.svg">单独打开 SVG</a></figcaption></figure>
+</section>
+<section id="packets" aria-labelledby="packets-title">
+<div class="copy"><h2 id="packets-title">包格式：字节与位宽</h2><p>控制包是 8 B 包头加 8 个 7 B 记录；计算包是 16 个 4 B 槽。位宽长条按比例显示。</p></div>
+<figure><img src="../../spec/graph/packet-layout.svg" width="1440" height="1120" loading="lazy" alt="控制记录字节起点为8、15、22、29、36、43、50、57；包头由start10、八个count6和保留6组成；计算槽由tag2、op7和载荷23组成。"><figcaption>位号从低到高绘制，所有多字节存储仍采用小端。<a href="../../spec/graph/packet-layout.svg">单独打开 SVG</a></figcaption></figure>
+</section>
+<section id="commit" aria-labelledby="commit-title">
+<div class="copy"><h2 id="commit-title">双 PC：计算提交与控制提交</h2><p>用 LI.L 加 LHI41 的 1＋2 槽构造示例，区分两条机器指令、两个结果和两个计算提交边界。</p></div>
+<figure><img src="../../spec/graph/dual-pc-commit.svg" width="1440" height="1210" loading="lazy" alt="架构进度依次为(A,0)、(A,1)、(A,3)、(T,0)。中断在(A,1)保留临时L0并恢复双槽操作；控制异常在(A,3)；转移提交后目标取指失败恢复于(T,0)。"><figcaption>LHI41 的具体编码仍是候选；箭头表示提交事件，不表示一个周期。<a href="../../spec/graph/dual-pc-commit.svg">单独打开 SVG</a></figcaption></figure>
+</section>
+</div>
+<p class="note">本页按教材的阅读顺序组织图解，复用 spec 中的四张规范辅助图，不保存副本。所有约束以 spec 正文为准。原生 SVG 无脚本、外部字体或网络资源；小屏幕可单独打开 SVG 放大查看。</p>
+</main>
+</body>
+</html>

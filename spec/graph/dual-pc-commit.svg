@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1210" role="img" aria-labelledby="title desc">
+  <title id="title">Fluctu：主 PC、comPC 与精确提交</title>
+  <desc id="desc">节点 A 有三个计算槽：单槽 LI.L 产生 L0，双槽编码候选 LHI41 产生 L1。架构进度依次为 A,0 到 A,1 到 A,3，再提交控制到 T,0。中断保留已提交局部值，控制异常与目标取指失败位于不同恢复位置。</desc>
+
+  <style>
+    text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", "PingFang SC", sans-serif; fill: #16243b; font-size: 22px; }
+    .title { font-size: 38px; font-weight: 700; }
+    .heading { font-size: 26px; font-weight: 700; }
+    .label { font-size: 22px; font-weight: 700; }
+    .small { font-size: 18px; fill: #42516a; }
+    .mini { font-size: 16px; fill: #42516a; }
+    .state { font-size: 32px; font-weight: 700; }
+    .muted { fill: #536073; }
+    .mono { font-family: Consolas, "Microsoft YaHei", monospace; }
+  </style>
+
+  <defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#62728a"/></marker></defs>
+  <rect width="1440" height="1210" fill="#ffffff"/>
+  <text x="40" y="64" class="title" text-anchor="start">双 PC：逻辑节点 ＋ 下一提交槽</text>
+  <text x="40" y="106" class="" text-anchor="start">主 PC 标识控制节点（地址位模式未定）；comPC 是本块原始 32 bit 槽偏移</text>
+  <rect x="40" y="150" width="1360" height="215" rx="14" fill="#f1f3f7" stroke="#536073" stroke-width="1.5" />
+  <text x="64" y="193" class="heading" text-anchor="start">节点 A：count=3，先低 23 位，再填入高 41 位</text>
+  <text x="250" y="220" class="small" text-anchor="middle">槽 0</text>
+  <text x="690" y="220" class="small" text-anchor="middle">槽 1</text>
+  <text x="1130" y="220" class="small" text-anchor="middle">槽 2</text>
+  <rect x="70" y="237" width="360" height="92" rx="14" fill="#e8f0ff" stroke="#244ca5" stroke-width="1.5" />
+  <text x="250" y="275" class="label" text-anchor="middle">LI.L：一槽</text>
+  <text x="250" y="308" class="label" text-anchor="middle">产生临时结果 L0</text>
+  <rect x="470" y="237" width="890" height="92" rx="14" fill="#e4f4ef" stroke="#176750" stroke-width="1.5" />
+  <text x="915" y="275" class="label" text-anchor="middle">LHI41：刚性双槽（编码候选）</text>
+  <text x="915" y="308" class="label" text-anchor="middle">读取 L0，产生最终结果 L1</text>
+  <path d="M430 282 H456" fill="none" stroke="#62728a" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="40" y="426" class="heading" text-anchor="start">架构状态中的提交进度  (PC, comPC)</text>
+  <rect x="60" y="470" width="230" height="145" rx="14" fill="#e8f0ff" stroke="#244ca5" stroke-width="1.5" />
+  <text x="175" y="518" class="state mono" text-anchor="middle">(A, 0)</text>
+  <text x="175" y="557" class="small" text-anchor="middle">下一提交：LI.L</text>
+  <text x="175" y="587" class="small" text-anchor="middle">尚未提交计算</text>
+  <rect x="415" y="470" width="230" height="145" rx="14" fill="#e4f4ef" stroke="#176750" stroke-width="1.5" />
+  <text x="530" y="518" class="state mono" text-anchor="middle">(A, 1)</text>
+  <text x="530" y="557" class="small" text-anchor="middle">下一提交：LHI41</text>
+  <text x="530" y="587" class="small" text-anchor="middle">L0 已提交</text>
+  <rect x="770" y="470" width="230" height="145" rx="14" fill="#fff1d2" stroke="#85550c" stroke-width="1.5" />
+  <text x="885" y="518" class="state mono" text-anchor="middle">(A, 3)</text>
+  <text x="885" y="557" class="small" text-anchor="middle">计算全部提交</text>
+  <text x="885" y="587" class="small" text-anchor="middle">尾后值；控制待提交</text>
+  <rect x="1125" y="470" width="230" height="145" rx="14" fill="#efeaff" stroke="#6340a0" stroke-width="1.5" />
+  <text x="1240" y="518" class="state mono" text-anchor="middle">(T, 0)</text>
+  <text x="1240" y="557" class="small" text-anchor="middle">控制已提交</text>
+  <text x="1240" y="587" class="small" text-anchor="middle">目标节点入口</text>
+  <path d="M298 541 H402" fill="none" stroke="#62728a" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="352" y="573" class="mini" text-anchor="middle">提交 LI.L</text>
+  <text x="352" y="597" class="mini" text-anchor="middle">+1 槽</text>
+  <path d="M653 541 H757" fill="none" stroke="#62728a" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="707" y="573" class="mini" text-anchor="middle">提交 LHI41</text>
+  <text x="707" y="597" class="mini" text-anchor="middle">+2 槽</text>
+  <path d="M1008 541 H1112" fill="none" stroke="#62728a" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <text x="1062" y="573" class="mini" text-anchor="middle">提交控制</text>
+  <text x="1062" y="597" class="mini" text-anchor="middle">切至目标</text>
+  <rect x="40" y="658" width="1360" height="73" rx="14" fill="#f1f3f7" stroke="#cbd4e1" stroke-width="1.5" />
+  <text x="720" y="703" class="" text-anchor="middle">箭头表示提交事件，不代表每步一个周期；执行可提前，架构提交不能越序。</text>
+  <rect x="40" y="784" width="430" height="285" rx="14" fill="#e4f4ef" stroke="#176750" stroke-width="1.5" />
+  <text x="64" y="827" class="heading" text-anchor="start">中断在 (A, 1)</text>
+  <text x="64" y="866" class="" text-anchor="start">保存仍需读取的临时 L0。</text>
+  <text x="64" y="908" class="" text-anchor="start">从 LHI41 首片恢复。</text>
+  <text x="64" y="950" class="" text-anchor="start">不重跑已提交的 LI.L。</text>
+  <text x="64" y="1034" class="mini" text-anchor="start">恢复依赖架构值，不依赖前条编码。</text>
+  <rect x="505" y="784" width="430" height="285" rx="14" fill="#fff1d2" stroke="#85550c" stroke-width="1.5" />
+  <text x="529" y="827" class="heading" text-anchor="start">控制异常在 (A, 3)</text>
+  <text x="529" y="866" class="" text-anchor="start">计算前缀已经完整提交。</text>
+  <text x="529" y="908" class="" text-anchor="start">保留计算结果，重试控制。</text>
+  <text x="529" y="950" class="" text-anchor="start">不重执行节点 A 的计算。</text>
+  <text x="529" y="1034" class="mini" text-anchor="start">CALL／RET 不允许留下半次栈更新。</text>
+  <rect x="970" y="784" width="430" height="285" rx="14" fill="#efeaff" stroke="#6340a0" stroke-width="1.5" />
+  <text x="994" y="827" class="heading" text-anchor="start">转移后，目标取指失败</text>
+  <text x="994" y="866" class="" text-anchor="start">控制已提交：恢复在 (T, 0)。</text>
+  <text x="994" y="908" class="" text-anchor="start">从目标入口处理取指失败。</text>
+  <text x="994" y="950" class="" text-anchor="start">不重复源节点 CALL／RET。</text>
+  <text x="994" y="1034" class="mini" text-anchor="start">目标地址格式错误的归属另按控制规则。</text>
+  <text x="40" y="1130" class="label" text-anchor="start">两条机器指令、两个架构结果、两个计算提交边界；不是三槽刚性指令。</text>
+  <text x="40" y="1173" class="small" text-anchor="start">正常控制转移只进入目标块入口；异常恢复才可接续已提交前缀。</text>
+</svg>

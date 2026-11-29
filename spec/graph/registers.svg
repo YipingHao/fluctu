@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1080" role="img" aria-labelledby="title desc">
+  <title id="title">Fluctu：全局与局部寄存器</title>
+  <desc id="desc">64 个全局编号和 64 个局部编号。G0 常零；局部按静态产值编号，D 选择是否同时发布到全局。控制条件 cs=63 注入零，不读取真实 L63。</desc>
+
+  <style>
+    text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", "PingFang SC", sans-serif; fill: #16243b; font-size: 22px; }
+    .title { font-size: 38px; font-weight: 700; }
+    .heading { font-size: 26px; font-weight: 700; }
+    .label { font-size: 22px; font-weight: 700; }
+    .small { font-size: 18px; fill: #42516a; }
+    .mini { font-size: 16px; fill: #42516a; }
+    .state { font-size: 32px; font-weight: 700; }
+    .muted { fill: #536073; }
+    .mono { font-family: Consolas, "Microsoft YaHei", monospace; }
+  </style>
+
+  <defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#62728a"/></marker></defs>
+  <rect width="1440" height="1080" fill="#ffffff"/>
+  <text x="40" y="64" class="title" text-anchor="start">全局与局部寄存器</text>
+  <text x="40" y="106" class="" text-anchor="start">统一 64 bit 标量值 · 整数、浮点、布尔与地址共用普通寄存器</text>
+  <rect x="40" y="145" width="660" height="270" rx="14" fill="#e8f0ff" stroke="#244ca5" stroke-width="1.5" />
+  <text x="64" y="188" class="heading" text-anchor="start">64 个全局编号  G0…G63</text>
+  <rect x="740" y="145" width="660" height="270" rx="14" fill="#e4f4ef" stroke="#176750" stroke-width="1.5" />
+  <text x="764" y="188" class="heading" text-anchor="start">64 个局部编号  L0…L63</text>
+  <rect x="66" y="216" width="118" height="68" rx="10" fill="#ffffff" stroke="#a7badb" stroke-width="1.5" />
+  <text x="125" y="258" class="label" text-anchor="middle">G0</text>
+  <rect x="202" y="216" width="118" height="68" rx="10" fill="#ffffff" stroke="#a7badb" stroke-width="1.5" />
+  <text x="261" y="258" class="label" text-anchor="middle">G1</text>
+  <rect x="338" y="216" width="118" height="68" rx="10" fill="#ffffff" stroke="#a7badb" stroke-width="1.5" />
+  <text x="397" y="258" class="label" text-anchor="middle">G2</text>
+  <rect x="474" y="216" width="118" height="68" rx="10" fill="#ffffff" stroke="#a7badb" stroke-width="1.5" />
+  <text x="533" y="258" class="label" text-anchor="middle">… G63</text>
+  <text x="66" y="330" class="" text-anchor="start">G0 恒为全零；不分配动态版本。</text>
+  <text x="66" y="370" class="small" text-anchor="start">G1…G63 保存跨块可见的全局值。</text>
+  <rect x="766" y="216" width="88" height="68" rx="10" fill="#ffffff" stroke="#a6c8bd" stroke-width="1.5" />
+  <text x="810" y="258" class="label" text-anchor="middle">L0</text>
+  <rect x="866" y="216" width="88" height="68" rx="10" fill="#ffffff" stroke="#a6c8bd" stroke-width="1.5" />
+  <text x="910" y="258" class="label" text-anchor="middle">L1</text>
+  <rect x="966" y="216" width="88" height="68" rx="10" fill="#ffffff" stroke="#a6c8bd" stroke-width="1.5" />
+  <text x="1010" y="258" class="label" text-anchor="middle">…</text>
+  <rect x="1066" y="216" width="88" height="68" rx="10" fill="#ffffff" stroke="#a6c8bd" stroke-width="1.5" />
+  <text x="1110" y="258" class="label" text-anchor="middle">L62</text>
+  <rect x="1186" y="216" width="170" height="68" rx="10" fill="#ffffff" stroke="#a6c8bd" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="1271" y="258" class="label" text-anchor="middle">L63</text>
+  <text x="766" y="330" class="" text-anchor="start">本块按静态产值顺序编号，从 L0 开始。</text>
+  <text x="766" y="370" class="small" text-anchor="start">L0 与 L63 都不是常零寄存器。</text>
+  <text x="40" y="475" class="heading" text-anchor="start">一次产值：先定义局部结果，再由 D 选择全局发布</text>
+  <rect x="60" y="525" width="270" height="110" rx="14" fill="#f1f3f7" stroke="#aab5c5" stroke-width="1.5" />
+  <text x="195" y="570" class="label" text-anchor="middle">计算操作</text>
+  <text x="195" y="604" class="label" text-anchor="middle">产生一个 64 bit 值</text>
+  <path d="M330 580 H406" fill="none" stroke="#62728a" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="420" y="525" width="370" height="110" rx="14" fill="#e4f4ef" stroke="#176750" stroke-width="1.5" />
+  <text x="605" y="570" class="label" text-anchor="middle">下一个局部结果 Lp</text>
+  <text x="605" y="604" class="label" text-anchor="middle">局部目的无需编码</text>
+  <path d="M790 580 H850 V530 H912" fill="none" stroke="#62728a" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <path d="M850 580 V655 H912" fill="none" stroke="#62728a" stroke-width="2.5" marker-end="url(#arrow)"/>
+  <rect x="926" y="480" width="450" height="98" rx="14" fill="#f1f3f7" stroke="#aab5c5" stroke-width="1.5" />
+  <text x="950" y="519" class="label" text-anchor="start">D = 0</text>
+  <text x="950" y="551" class="label" text-anchor="start">仅保留 Lp，不写 G0</text>
+  <rect x="926" y="605" width="450" height="110" rx="14" fill="#e8f0ff" stroke="#244ca5" stroke-width="1.5" />
+  <text x="950" y="647" class="label" text-anchor="start">D = 1…63</text>
+  <text x="950" y="681" class="label" text-anchor="start">同一结果也发布到 Gd</text>
+  <text x="60" y="694" class="small" text-anchor="start">D 为 6 bit；D=0 不取消局部结果、计算或正常异常。</text>
+  <rect x="40" y="775" width="660" height="245" rx="14" fill="#f1f3f7" stroke="#536073" stroke-width="1.5" />
+  <text x="64" y="818" class="heading" text-anchor="start">当前块的容量约束</text>
+  <text x="66" y="858" class="" text-anchor="start">每块 0…63 个 32 bit 槽。</text>
+  <text x="66" y="896" class="" text-anchor="start">每槽静态归属至多一个普通结果。</text>
+  <text x="66" y="934" class="" text-anchor="start">因此最多产生 L0…L62。</text>
+  <text x="66" y="992" class="mini" text-anchor="start">无结果片段与 NOP 不占局部编号；L63 当前不可产出。</text>
+  <rect x="740" y="775" width="660" height="245" rx="14" fill="#fff1d2" stroke="#85550c" stroke-width="1.5" />
+  <text x="764" y="818" class="heading" text-anchor="start">控制流条件源：6 bit cs</text>
+  <text x="766" y="858" class="" text-anchor="start">cs=0…62：读取对应 L 的最低位。</text>
+  <text x="766" y="896" class="" text-anchor="start">cs=63：直接注入 0，不读取真实 L63。</text>
+  <text x="766" y="934" class="" text-anchor="start">再 XOR inv：cs=63、inv=1 为恒真。</text>
+  <text x="766" y="992" class="mini" text-anchor="start">地址源编号 63 仍指真实 L63，没有常量零特例。</text>
+  <text x="40" y="1055" class="small" text-anchor="start">示意架构编号与依赖关系；不规定物理寄存器堆、队列或重命名表布局。</text>
+</svg>

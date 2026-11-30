@@ -4,7 +4,9 @@
 
 计算编码以 32 bit 槽为单位。每槽的角色标记识别独立、软组合或刚性组合，操作码确定本槽的字段和资源记录。预解码据此建立指令边界；动态实现再绑定源版本并安排执行。
 
-本章定义 7 bit 计算 op 的工作格式，最终数字分配待定。5 bit 控制流 opcode 由 [05 控制流](05-control.md) 独立维护。
+本章定义 7 bit 计算 op 的工作格式，最终数字分配待定。5 bit 控制流 opcode 已由 [05 控制流](05-control.md#34-全部控制指令总表) 独立分配。
+
+快速查阅：[角色标记](#2-两位角色与统一计算-op-表) · [字段模板](#3-字段模板) · [组合白名单](#4-复合运算的契约与资源) · [全部计算符号目录](#6-操作码分配与修改规则)。
 
 ## 1. 槽与结构
 
@@ -91,24 +93,25 @@ R 的 D、a、b、ctl 分别位于 [14:9]、[21:15]、[28:22]、[31:29]。R.L �
 
 所有 7 bit 标量计算数字 op 在此统一分配，当前状态：**未分配**。5 bit 控制流操作码另见 [第 05 章](05-control.md)，不占用下面的计算编号。下面是符号目录，操作数和数值定义仍由所属语义模块唯一维护。普通形式 tag=00，仅白名单中的普通操作另允许相应 01／11；H/T 的允许 tag 由其专用形状决定。
 
-| 符号族 | 编码形状 | 每条／每片源数、结果数 |
-| --- | --- | --- |
-| ADD SUB AND OR XOR SHL SHR SAR ROL ROR | R | 2、1 |
-| NEG NOT CLZ CTZ POPCNT SEXT ZEXT | U | 1、1 |
-| MOV | U，ctl=0 | 1、1 |
-| MUL MULH.S MULH.U DIV.S DIV.U REM.S REM.U | R | 2、1 |
-| ADDI SUBI ANDI ORI XORI SHLI SHRI SARI ROLI RORI MULI | I | 1、1 |
-| ADDI.L | I.L | 1、1 |
-| FADD FSUB FMUL FDIV FMIN FMAX FSGNJ | R | 2、1 |
-| FSQRT FABS FNEG FCVT I2F F2I | U | 1、1 |
-| NOP | Z | 0、0 |
-| LI / LI.L | K / K.L | 0、1 |
-| ICMP.L FCMP.L | R.L | 2、1 |
-| CZERO | 专用短形式 | 2、1 |
-| SEL.H / SEL.T | 专用双槽 | 2、0 / 1、1 |
-| CSWAP.H / CSWAP.T | 专用双槽 | 2、1 / 1、1 |
-| FMA.H / FMA.T | 专用双槽 | 2、0 / 1、1 |
-| LHI41.H / LHI41.T0 / LHI41.T1 | 专用双槽（编码候选） | 1 隐式源、1 / 0、0 / 0、0 |
+| 符号族 | 编码形状 | 每条／每片源数、结果数 | 语义与章内总表 |
+| --- | --- | --- | --- |
+| ADD SUB AND OR XOR SHL SHR SAR ROL ROR | R | 2、1 | [整数基础](08-scalar-integer.md) |
+| NEG NOT CLZ CTZ POPCNT SEXT ZEXT | U | 1、1 | [整数基础](08-scalar-integer.md) |
+| MOV | U，ctl=0 | 1、1 | [常量与搬运](12-scalar-constants.md) |
+| MUL MULH.S MULH.U DIV.S DIV.U REM.S REM.U | R | 2、1 | [整数乘除](09-scalar-muldiv.md) |
+| ADDI SUBI ANDI ORI XORI SHLI SHRI SARI ROLI RORI | I | 1、1 | [整数基础](08-scalar-integer.md) |
+| MULI | I | 1、1 | [整数乘除](09-scalar-muldiv.md) |
+| ADDI.L | I.L | 1、1 | [整数基础](08-scalar-integer.md) |
+| FADD FSUB FMUL FDIV FMIN FMAX FSGNJ | R | 2、1 | [浮点](11-scalar-float.md) |
+| FSQRT FABS FNEG FCVT I2F F2I | U | 1、1 | [浮点](11-scalar-float.md) |
+| NOP | Z | 0、0 | [常量与搬运](12-scalar-constants.md) |
+| LI / LI.L | K / K.L | 0、1 | [常量与搬运](12-scalar-constants.md) |
+| ICMP.L FCMP.L | R.L | 2、1 | [比较与选择](10-scalar-select.md) |
+| CZERO | 专用短形式 | 2、1 | [比较与选择](10-scalar-select.md) |
+| SEL.H / SEL.T | 专用双槽 | 2、0 / 1、1 | [比较与选择](10-scalar-select.md) |
+| CSWAP.H / CSWAP.T | 专用双槽 | 2、1 / 1、1 | [比较与选择](10-scalar-select.md) |
+| FMA.H / FMA.T | 专用双槽 | 2、0 / 1、1 | [浮点](11-scalar-float.md) |
+| LHI41.H / LHI41.T0 / LHI41.T1 | 专用双槽（编码候选） | 1 隐式源、1 / 0、0 / 0、0 | [常量与搬运](12-scalar-constants.md) |
 
 上表共 65 个符号操作码，包括 LHI41 的三个候选片段码。LI64 汇编构造和 SWAP 别名不另占操作码。统一 7 bit 空间尚有余量；最终编号仍须安排尾片偶数／相邻要求，并留扩展空间。ADD3.H/T、MUL2.H/T、DIVREM.H/T 是另列的六个复合候选，符号后缀 .S/.U 可由其 u 字段表达，不必各复制整套 H/T。CMPSEL 等尚未加入目录。
 

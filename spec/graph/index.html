@@ -35,7 +35,10 @@ figcaption { padding:14px 26px 22px; color:var(--muted); font-size:16px; border-
 <p>这些图辅助阅读寄存器、页布局、包格式与精确提交规则。图中的数值示例与编码候选均有明确标注；规范约束以 spec 正文为准。</p>
 <nav aria-label="规范与图示导航">
 <a href="../00-preface.md">规范目录</a>
-<a href="../01-layout.md">机器模型与指令组织</a>
+<a href="../01-machine-model.md">机器模型与术语</a>
+<a href="../02-registers.md">寄存器规范</a>
+<a href="../03-layout.md">布局规范</a>
+<a href="../04-execution.md">提交与恢复</a>
 <a href="../../docs/graph/index.html">教材图解</a>
 <a href="#registers">寄存器</a>
 <a href="#pages">页布局</a>
@@ -49,16 +52,16 @@ figcaption { padding:14px 26px 22px; color:var(--muted); font-size:16px; border-
 <figure><img src="registers.svg" width="1440" height="1080" alt="全局和局部寄存器规则：G0 常零，L0 与 L63 并非常零；D=0 仅写局部，非零 D 同时发布全局；当前最多产生到 L62。"><figcaption>架构编号与数据依赖示意，不指定物理寄存器堆实现。<a href="registers.svg">单独打开 SVG</a></figcaption></figure>
 </section>
 <section id="pages" aria-labelledby="pages-title">
-<div class="copy"><h2 id="pages-title">页布局：4 KiB 与跨包计算序列</h2><p>这是独立的存储布局示例：每页 64 包，控制包最多 32 个。本图只使用 2 个控制包，A、B、C 等节点的计算从包 32 开始。</p></div>
-<figure><img src="page-layout.svg" width="1440" height="1230" loading="lazy" alt="4 KiB 页布局示例：start=512，count 为 3、16、4、0、2、1、0、0。A 起于槽512，B 起于515并跨包，C起于531；空节点不占计算槽。"><figcaption>左侧页区间压缩显示；底部两个计算包按 16 个槽准确排列。<a href="page-layout.svg">单独打开 SVG</a></figcaption></figure>
+<div class="copy"><h2 id="pages-title">页布局：4 KiB 与跨包计算序列</h2><p>这是独立的存储布局示例：每页 64 包，控制包最多 32 个。本图从页首连续放置 2 个控制包，last_ctl 依次为 0、1；A、B、C 等节点的计算从包 32 开始。</p></div>
+<figure><img src="page-layout.svg" width="1440" height="1230" loading="lazy" alt="4 KiB 页布局示例：包0的last_ctl为0、包1为1；末包记录7的顺序后继为下一页包0记录0。start=512，count 为 3、16、4、0、2、1、0、0。A 起于槽512，B 起于515并跨包，C起于531；无从属计算的节点不占计算槽。"><figcaption>左侧页区间压缩显示；底部两个计算包按 16 个槽准确排列。下一页为空时，本页末记录须不可达，可放普通 NEXT。<a href="page-layout.svg">单独打开 SVG</a></figcaption></figure>
 </section>
 <section id="packets" aria-labelledby="packets-title">
-<div class="copy"><h2 id="packets-title">包格式：字节与位宽</h2><p>控制包是 8 B 包头加 8 个 7 B 记录；计算包是 16 个 4 B 槽。位宽长条按比例显示。</p></div>
-<figure><img src="packet-layout.svg" width="1440" height="1120" loading="lazy" alt="控制记录字节起点为8、15、22、29、36、43、50、57；包头由start10、八个count6和保留6组成；计算槽由tag2、op7和载荷23组成。"><figcaption>位号从低到高绘制，所有多字节存储仍采用小端。<a href="packet-layout.svg">单独打开 SVG</a></figcaption></figure>
+<div class="copy"><h2 id="packets-title">包格式：字节与位宽</h2><p>控制包是 8 B 包头加 8 个 7 B 记录；包头 bit 58 为 last_ctl，其后五位保留。计算包是 16 个 4 B 槽。位宽长条按比例显示。</p></div>
+<figure><img src="packet-layout.svg" width="1440" height="1120" loading="lazy" alt="控制记录字节起点为8、15、22、29、36、43、50、57；包头由start10、八个count6、bit58的last_ctl1和保留5组成；计算槽由tag2、op7和载荷23组成。"><figcaption>位号从低到高绘制，所有多字节存储仍采用小端。<a href="packet-layout.svg">单独打开 SVG</a></figcaption></figure>
 </section>
 <section id="commit" aria-labelledby="commit-title">
 <div class="copy"><h2 id="commit-title">双 PC：计算提交与控制提交</h2><p>用 LI.L 加 LHI41 的 1＋2 槽构造示例，区分两条机器指令、两个结果和两个计算提交边界。</p></div>
-<figure><img src="dual-pc-commit.svg" width="1440" height="1210" loading="lazy" alt="架构进度依次为(A,0)、(A,1)、(A,3)、(T,0)。中断在(A,1)保留临时L0并恢复双槽操作；控制异常在(A,3)；转移提交后目标取指失败恢复于(T,0)。"><figcaption>LHI41 的具体编码仍是候选；箭头表示提交事件，不表示一个周期。<a href="dual-pc-commit.svg">单独打开 SVG</a></figcaption></figure>
+<figure><img src="dual-pc-commit.svg" width="1440" height="1210" loading="lazy" alt="架构进度依次为(A,0)、(A,1)、(A,3)、(T,0)。中断在(A,1)保留临时L0并恢复双槽操作；控制异常在(A,3)；转移提交后目标取指失败恢复于(T,0)。"><figcaption>LHI41 的具体编码仍是候选；箭头表示提交事件，不表示一个周期。完整案例见 <a href="../12-scalar-constants.md">常量与搬运</a>。<a href="dual-pc-commit.svg">单独打开 SVG</a></figcaption></figure>
 </section>
 </div>
 <p class="note">图示仅辅助规范正文，不新增或替代正文约束；内容以 spec 对应章节为准。入门讲解见教材图解。原生 SVG 无脚本、外部字体或网络资源；小屏幕可单独打开 SVG 放大查看。</p>

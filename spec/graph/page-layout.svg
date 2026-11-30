@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1230" role="img" aria-labelledby="title desc">
   <title id="title">Fluctu：4 KiB 页与计算槽分配</title>
-  <desc id="desc">一页 64 个 64 字节包，低地址控制包最多 32 个。本例只放 2 个控制包，计算示例从包 32 的页偏移 0x800 开始。start=512，节点槽数为 3、16、4、0、2、1、0、0，B 跨两个计算包。</desc>
+  <desc id="desc">一页 64 个 64 字节包，低地址控制包最多 32 个。本例从页首连续放 2 个控制包：包0的last_ctl为0，包1为1；末包记录7的顺序后继为下一页包0记录0。计算示例从包 32 的页偏移 0x800 开始。start=512，节点槽数为 3、16、4、0、2、1、0、0，B 跨两个计算包。</desc>
 
   <style>
     text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", "PingFang SC", sans-serif; fill: #16243b; font-size: 22px; }
@@ -21,10 +21,10 @@
   <text x="40" y="145" class="small" text-anchor="start">页内字节偏移</text>
   <rect x="40" y="160" width="550" height="70" rx="0" fill="#e8f0ff" stroke="#244ca5" stroke-width="1.5" />
   <text x="62" y="191" class="small mono" text-anchor="start">0x000…0x03f</text>
-  <text x="62" y="220" class="label" text-anchor="start">包 0：控制</text>
+  <text x="62" y="220" class="label" text-anchor="start">包 0：控制 · last_ctl=0</text>
   <rect x="40" y="230" width="550" height="70" rx="0" fill="#e8f0ff" stroke="#244ca5" stroke-width="1.5" />
   <text x="62" y="261" class="small mono" text-anchor="start">0x040…0x07f</text>
-  <text x="62" y="290" class="label" text-anchor="start">包 1：控制</text>
+  <text x="62" y="290" class="label" text-anchor="start">包 1：控制 · last_ctl=1</text>
   <rect x="40" y="300" width="550" height="130" rx="0" fill="#f1f3f7" stroke="#536073" stroke-width="1.5" />
   <text x="62" y="331" class="small mono" text-anchor="start">0x080…0x7ff</text>
   <text x="62" y="360" class="label" text-anchor="start">包 2…31：本例示意未用</text>
@@ -40,10 +40,11 @@
   <text x="40" y="840" class="small mono" text-anchor="start">页末：0x1000（尾后）</text>
   <text x="40" y="875" class="mini" text-anchor="start">区间压缩绘制，不按各组字节数等比例缩放。</text>
   <rect x="640" y="160" width="760" height="208" rx="14" fill="#fff1d2" stroke="#85550c" stroke-width="1.5" />
-  <text x="664" y="203" class="heading" text-anchor="start">这是布局示例，不是控制区定长规则</text>
-  <text x="666" y="238" class="" text-anchor="start">本图仅示例 2 个控制包；规范允许最多 32 个。</text>
+  <text x="664" y="203" class="heading" text-anchor="start">控制包从页首连续排列</text>
+  <text x="666" y="238" class="" text-anchor="start">本例 2 个控制包：包 0 未终止，包 1 终止。</text>
   <text x="666" y="276" class="" text-anchor="start">计算示例从包 32、槽 0 开始，即页偏移 0x800。</text>
-  <text x="666" y="314" class="" text-anchor="start">中间留白不表示需要为控制流预留半页。</text>
+  <text x="666" y="314" class="" text-anchor="start">包 1 记录 7 的顺序后继：下一页包 0 记录 0。</text>
+  <text x="666" y="348" class="small" text-anchor="start">下一页为空时，该末记录须不可达，可放普通 NEXT。</text>
   <rect x="640" y="398" width="760" height="475" rx="14" fill="#f1f3f7" stroke="#536073" stroke-width="1.5" />
   <text x="664" y="441" class="heading" text-anchor="start">同一控制包的八个节点：起点加前缀和</text>
   <text x="666" y="480" class="small mono" text-anchor="start">start = 512；count = [3, 16, 4, 0, 2, 1, 0, 0]</text>
@@ -182,6 +183,6 @@
   <text x="1340" y="1058" class="mini mono" text-anchor="middle">15</text>
   <rect x="1305" y="1070" width="70" height="50" rx="7" fill="#f1f3f7" stroke="#536073" stroke-width="1.5" />
   <text x="1340" y="1103" class="label" text-anchor="middle">·</text>
-  <text x="45" y="1169" class="small" text-anchor="start">B：包 32 的槽 3…15 ＋ 包 33 的槽 0…2；D／G／H 为空，不占槽。</text>
+  <text x="45" y="1169" class="small" text-anchor="start">B：包 32 的槽 3…15 ＋ 包 33 的槽 0…2；D／G／H 无从属计算，不占计算槽。</text>
   <text x="45" y="1202" class="small" text-anchor="start">包 33 的槽 10…15 仅示意未用；first_slot(i)=start+此前 count 之和，字节位置=首槽×4。</text>
 </svg>

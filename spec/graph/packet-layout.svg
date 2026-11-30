@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1120" role="img" aria-labelledby="title desc">
   <title id="title">Fluctu：控制包与计算包的精确位宽</title>
-  <desc id="desc">控制包为 8 字节包头和 8 个 7 字节记录，记录字节起点为 8、15、22、29、36、43、50、57。包头为 start10、八个 count6 和保留6。计算包为16个4字节槽，每槽 tag2、op7、载荷23。</desc>
+  <desc id="desc">控制包为 8 字节包头和 8 个 7 字节记录，记录字节起点为 8、15、22、29、36、43、50、57。包头为 start10、八个 count6、last_ctl1 和保留5。last_ctl 位于 bit 58，标记本页最后一个控制包。计算包为16个4字节槽，每槽 tag2、op7、载荷23。</desc>
 
   <style>
     text { font-family: "Microsoft YaHei", "Noto Sans CJK SC", "PingFang SC", sans-serif; fill: #16243b; font-size: 22px; }
@@ -103,13 +103,17 @@
   <text x="1180" y="532" class="mini mono" text-anchor="middle">[57:52]</text>
   <text x="1180" y="560" class="mini" text-anchor="middle">6 bit</text>
   <text x="1120" y="450" class="mini mono" text-anchor="middle">52</text>
-  <rect x="1240" y="465" width="120" height="111" rx="0" fill="#f1f3f7" stroke="#536073" stroke-width="1.5" />
-  <text x="1300" y="499" class="small" text-anchor="middle">保留</text>
-  <text x="1300" y="532" class="mini mono" text-anchor="middle">[63:58]</text>
-  <text x="1300" y="560" class="mini" text-anchor="middle">6 bit</text>
-  <text x="1240" y="450" class="mini mono" text-anchor="middle">58</text>
+  <rect x="1240" y="465" width="20" height="111" rx="0" fill="#fff1d2" stroke="#85550c" stroke-width="1.5" />
+  <path d="M1250 465 V420 H1360" fill="none" stroke="#85550c" stroke-width="1.5" />
+  <text x="1360" y="399" class="small mono" text-anchor="end">last_ctl：bit 58（1 bit）</text>
+  <rect x="1260" y="465" width="100" height="111" rx="0" fill="#f1f3f7" stroke="#536073" stroke-width="1.5" />
+  <text x="1310" y="499" class="small" text-anchor="middle">保留</text>
+  <text x="1310" y="532" class="mini mono" text-anchor="middle">[63:59]</text>
+  <text x="1310" y="560" class="mini" text-anchor="middle">5 bit</text>
+  <text x="1260" y="450" class="mini mono" text-anchor="middle">59</text>
   <text x="1360" y="450" class="mini mono" text-anchor="middle">64</text>
-  <text x="80" y="612" class="small" text-anchor="start">start：页内首槽位置，10 bit；count：各节点原始槽数，0…63；保留位当前置零。</text>
+  <text x="80" y="612" class="small" text-anchor="start">start：页内首槽位置，10 bit；count：各节点原始槽数，0…63；保留五位置零。</text>
+  <text x="80" y="642" class="small" text-anchor="start">last_ctl=1 标记本页最后一个控制包；包头位宽：10＋8×6＋1＋5=64 bit。</text>
   <text x="80" y="685" class="heading" text-anchor="start">计算包：16 × 4 B 槽 = 64 B</text>
   <rect x="80" y="725" width="80" height="88" rx="0" fill="#f1f3f7" stroke="#aab5c5" stroke-width="1.5" />
   <text x="120" y="760" class="label" text-anchor="middle">0</text>

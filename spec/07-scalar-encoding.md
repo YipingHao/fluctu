@@ -47,7 +47,7 @@
 | K.L | imm:23 | 0／1 |
 | Z | reserved:23 | 0／0 |
 
-R 的 D、a、b、ctl 分别位于 [14:9]、[21:15]、[28:22]、[31:29]。R.L 的 a、b、ctl 分别位于 [15:9]、[22:16]、[31:23]。各操作可用的模板由所属模块明确列出；纯局部比较、立即数和常量分别登记专用 op。
+R 的 D、a、b、ctl 分别位于 [14:9]、[21:15]、[28:22]、[31:29]。U 的 D、a、ctl 分别位于 [14:9]、[21:15]、[31:22]。R.L 的 a、b、ctl 分别位于 [15:9]、[22:16]、[31:23]。各操作可用的模板由所属模块明确列出；纯局部比较、立即数和常量分别登记专用 op。
 
 未使用位为零，未分配 opcode、非法组合和非零保留位均非法。叶子模块在这些公共位号内定义所用 ctl。
 
@@ -103,7 +103,8 @@ R 的 D、a、b、ctl 分别位于 [14:9]、[21:15]、[28:22]、[31:29]。R.L �
 | MULI | I | 1、1 | [整数乘除](09-scalar-muldiv.md) |
 | ADDI.L | I.L | 1、1 | [整数基础](08-scalar-integer.md) |
 | FADD FSUB FMUL FDIV FMIN FMAX FSGNJ | R | 2、1 | [浮点](11-scalar-float.md) |
-| FSQRT FABS FNEG FCVT I2F F2I | U | 1、1 | [浮点](11-scalar-float.md) |
+| FSQRT FABS FNEG I2F F2I | U | 1、1 | [浮点，binary32／binary64](11-scalar-float.md) |
+| FCVT | U；独立源／目的格式字段，位号候选见语义章 | 1、1 | [binary16／binary32／binary64 格式转换](11-scalar-float.md#51-浮点格式转换-fcvt) |
 | NOP | Z | 0、0 | [常量与搬运](12-scalar-constants.md) |
 | LI / LI.L | K / K.L | 0、1 | [常量与搬运](12-scalar-constants.md) |
 | ICMP.L FCMP.L | R.L | 2、1 | [比较与选择](10-scalar-select.md) |
